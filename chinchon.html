@@ -1,25 +1,16 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Anotador de Chinchón</title>
-
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/chinchon.css">
 </head>
-
 <body>
-
     <main class="contenedor">
-
         <header class="encabezado">
-
-            <a href="index.html" class="volver">
-                ← Volver a los juegos
-            </a>
+            <a href="index.html" class="volver">← Volver a los juegos</a>
 
             <div class="titulo">
                 <span>LA ANOTADA · JUEGOS DE MESA</span>
@@ -31,29 +22,19 @@
                 <span class="corona">♛</span>
                 <span></span>
             </div>
-
         </header>
 
         <section class="panel-jugadores">
-
             <div class="encabezado-jugadores">
                 <h2>Jugadores</h2>
-
-                <button id="agregar-jugador" class="boton-agregar">
-                    + Agregar jugador
-                </button>
+                <button id="agregar-jugador" class="boton-agregar">+ Agregar jugador</button>
             </div>
 
-            <div id="lista-jugadores" class="lista-jugadores">
-                <!-- Las columnas se generan desde JavaScript -->
-            </div>
-
+            <div id="lista-jugadores" class="lista-jugadores"></div>
         </section>
 
         <section class="acciones-partida">
-            <button id="registrar-mano" class="boton-registrar">
-                Registrar partida
-            </button>
+            <button id="registrar-mano" class="boton-registrar">Registrar partida</button>
         </section>
 
         <section id="resultado" class="resultado oculto">
@@ -64,14 +45,9 @@
             </div>
         </section>
 
-        <button id="reiniciar" class="boton-reiniciar">
-            Nueva partida
-        </button>
-
+        <button id="reiniciar" class="boton-reiniciar">Nueva partida</button>
     </main>
 
     <script src="js/chinchon.js"></script>
-
 </body>
 </html>
-

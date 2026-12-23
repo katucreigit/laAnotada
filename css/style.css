@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -21,8 +20,6 @@ body {
     color: var(--texto);
     font-family: 'Montserrat', sans-serif;
 }
-
-/* ENCABEZADO */
 
 .encabezado {
     height: 86px;
@@ -66,8 +63,6 @@ body {
     background: var(--dorado);
 }
 
-/* PORTADA */
-
 .portada {
     min-height: calc(100vh - 86px);
     padding: 35px 6% 30px;
@@ -76,14 +71,10 @@ body {
     justify-content: center;
     position: relative;
     overflow: hidden;
-    background:
-        radial-gradient(ellipse at center, #211d17 0%, #171410 55%, #13110e 100%);
+    background: radial-gradient(ellipse at center, #211d17 0%, #171410 55%, #13110e 100%);
 }
 
-/* DECORACIÓN DE ESQUINAS */
-
-.portada::before,
-.portada::after {
+.portada::before, .portada::after {
     content: "";
     position: absolute;
     width: 230px;
@@ -106,8 +97,6 @@ body {
     transform: rotate(-10deg);
 }
 
-/* TÍTULO CENTRAL */
-
 .titulo-principal {
     text-align: center;
     margin-bottom: 48px;
@@ -123,8 +112,7 @@ body {
     margin-bottom: 5px;
 }
 
-.adorno-titulo span:first-child,
-.adorno-titulo span:last-child {
+.adorno-titulo span:first-child, .adorno-titulo span:last-child {
     width: 175px;
     height: 2px;
     background: var(--dorado);
@@ -151,8 +139,6 @@ body {
     font-size: 19px;
     letter-spacing: 9px;
 }
-
-/* TARJETAS */
 
 .juegos {
     width: 100%;
@@ -183,8 +169,6 @@ body {
     border-color: var(--dorado);
 }
 
-/* ILUSTRACIONES */
-
 .ilustracion {
     width: 100%;
     height: 155px;
@@ -194,8 +178,6 @@ body {
     position: relative;
     margin-bottom: 10px;
 }
-
-/* CARTAS */
 
 .carta {
     position: absolute;
@@ -212,32 +194,13 @@ body {
     font-size: 45px;
 }
 
-.carta-izquierda {
-    transform: rotate(-22deg) translateX(-48px);
-}
+.carta-izquierda { transform: rotate(-22deg) translateX(-48px); }
+.carta-centro { z-index: 2; transform: rotate(3deg) translateY(-4px); }
+.carta-derecha { transform: rotate(22deg) translateX(48px); }
 
-.carta-centro {
-    z-index: 2;
-    transform: rotate(3deg) translateY(-4px);
-}
-
-.carta-derecha {
-    transform: rotate(22deg) translateX(48px);
-}
-
-.cartas-chinchon .carta-izquierda {
-    transform: rotate(-17deg) translateX(-43px);
-}
-
-.cartas-chinchon .carta-centro {
-    transform: rotate(1deg) translateY(-2px);
-}
-
-.cartas-chinchon .carta-derecha {
-    transform: rotate(17deg) translateX(43px);
-}
-
-/* DADOS */
+.cartas-chinchon .carta-izquierda { transform: rotate(-17deg) translateX(-43px); }
+.cartas-chinchon .carta-centro { transform: rotate(1deg) translateY(-2px); }
+.cartas-chinchon .carta-derecha { transform: rotate(17deg) translateX(43px); }
 
 .dado {
     width: 105px;
@@ -254,16 +217,8 @@ body {
     transform: rotate(-12deg);
 }
 
-.dado-uno {
-    left: 23%;
-    top: 12px;
-}
-
-.dado-dos {
-    right: 20%;
-    top: 32px;
-    transform: rotate(12deg);
-}
+.dado-uno { left: 23%; top: 12px; }
+.dado-dos { right: 20%; top: 32px; transform: rotate(12deg); }
 
 .punto-dado {
     width: 12px;
@@ -280,8 +235,6 @@ body {
 .p4 { grid-area: 3 / 1; }
 .p5 { grid-area: 3 / 3; }
 .p6 { grid-area: 2 / 1; }
-
-/* TEXTOS DE LAS TARJETAS */
 
 .tarjeta-juego h2 {
     font-family: 'Cinzel', serif;
@@ -303,8 +256,6 @@ body {
     font-size: 17px;
     margin-bottom: 28px;
 }
-
-/* BOTONES */
 
 .boton-juego {
     width: 90%;
@@ -334,8 +285,6 @@ body {
     font-size: 20px;
 }
 
-/* PIE DE PORTADA */
-
 .pie-portada {
     display: flex;
     align-items: center;
@@ -363,122 +312,34 @@ body {
     font-size: 42px;
 }
 
-/* RESPONSIVE */
-
 @media (max-width: 950px) {
-    .juegos {
-        gap: 15px;
-    }
-
-    .tarjeta-juego {
-        padding: 20px 12px;
-        min-height: 400px;
-    }
-
-    .tarjeta-juego h2 {
-        font-size: 28px;
-    }
-
-    .tarjeta-juego p {
-        font-size: 14px;
-    }
-
-    .boton-juego {
-        font-size: 12px;
-        padding: 12px;
-    }
-
-    .dado-uno {
-        left: 12%;
-    }
-
-    .dado-dos {
-        right: 12%;
-    }
+    .juegos { gap: 15px; }
+    .tarjeta-juego { padding: 20px 12px; min-height: 400px; }
+    .tarjeta-juego h2 { font-size: 28px; }
+    .tarjeta-juego p { font-size: 14px; }
+    .boton-juego { font-size: 12px; padding: 12px; }
+    .dado-uno { left: 12%; }
+    .dado-dos { right: 12%; }
 }
 
 @media (max-width: 650px) {
-    .encabezado {
-        height: 70px;
-        padding: 0 5%;
-    }
-
-    .marca {
-        font-size: 20px;
-        gap: 10px;
-    }
-
-    .corona {
-        font-size: 32px;
-    }
-
-    .frase-encabezado {
-        display: none;
-    }
-
-    .portada {
-        padding: 45px 6%;
-    }
-
-    .titulo-principal {
-        margin-bottom: 35px;
-    }
-
-    .adorno-titulo {
-        gap: 15px;
-    }
-
-    .adorno-titulo span:first-child,
-    .adorno-titulo span:last-child {
-        width: 75px;
-    }
-
-    .corona-grande {
-        font-size: 45px;
-    }
-
-    .titulo-principal h1 {
-        font-size: 48px;
-    }
-
-    .titulo-principal p {
-        font-size: 11px;
-        letter-spacing: 5px;
-    }
-
-    .juegos {
-        grid-template-columns: 1fr;
-        max-width: 400px;
-    }
-
-    .tarjeta-juego {
-        min-height: 390px;
-    }
-
-    .tarjeta-juego h2 {
-        font-size: 34px;
-    }
-
-    .tarjeta-juego p {
-        font-size: 15px;
-    }
-
-    .pie-portada {
-        gap: 12px;
-        margin-top: 35px;
-    }
-
-    .pie-portada > span:not(.copas) {
-        width: 35px;
-    }
-
-    .pie-portada p {
-        font-size: 10px;
-        letter-spacing: 2px;
-    }
-
-    .copas {
-        font-size: 30px;
-    }
+    .encabezado { height: 70px; padding: 0 5%; }
+    .marca { font-size: 20px; gap: 10px; }
+    .corona { font-size: 32px; }
+    .frase-encabezado { display: none; }
+    .portada { padding: 45px 6%; }
+    .titulo-principal { margin-bottom: 35px; }
+    .adorno-titulo { gap: 15px; }
+    .adorno-titulo span:first-child, .adorno-titulo span:last-child { width: 75px; }
+    .corona-grande { font-size: 45px; }
+    .titulo-principal h1 { font-size: 48px; }
+    .titulo-principal p { font-size: 11px; letter-spacing: 5px; }
+    .juegos { grid-template-columns: 1fr; max-width: 400px; }
+    .tarjeta-juego { min-height: 390px; }
+    .tarjeta-juego h2 { font-size: 34px; }
+    .tarjeta-juego p { font-size: 15px; }
+    .pie-portada { gap: 12px; margin-top: 35px; }
+    .pie-portada > span:not(.copas) { width: 35px; }
+    .pie-portada p { font-size: 10px; letter-spacing: 2px; }
+    .copas { font-size: 30px; }
 }
-

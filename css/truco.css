@@ -1,17 +1,9 @@
-
-/* CONTENEDOR */
-
 .contenedor {
     width: 100%;
     max-width: 1150px;
     margin: 0 auto;
     padding: 35px 25px 25px;
 }
-
-/* ENCABEZADO */
-
-
-/* ENCABEZADO */
 
 .encabezado {
     display: block;
@@ -51,6 +43,7 @@
     color: #151310;
     box-shadow: 0 0 15px rgba(213, 160, 77, 0.2);
 }
+
 .titulo > span {
     color: var(--dorado);
     font-size: 11px;
@@ -92,15 +85,11 @@
     font-size: 30px;
 }
 
-/* TABLERO */
-
 .tablero {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px;
 }
-
-/* EQUIPOS */
 
 .equipo {
     background: linear-gradient(145deg, #28231e, #1d1a16);
@@ -115,8 +104,6 @@
 .equipo:hover {
     border-color: var(--dorado);
 }
-
-/* NOMBRE DEL EQUIPO */
 
 .equipo-encabezado {
     margin-bottom: 12px;
@@ -142,8 +129,6 @@
     border-color: var(--dorado);
 }
 
-/* PUNTAJE */
-
 .puntaje {
     color: var(--dorado);
     font-family: 'Cinzel', serif;
@@ -151,8 +136,6 @@
     font-weight: 800;
     margin-bottom: 18px;
 }
-
-/* MARCADOR */
 
 .marcador-palitos {
     display: flex;
@@ -165,8 +148,6 @@
     border: 1px solid #463b2d;
     border-radius: 12px;
 }
-
-/* GRUPOS DE PALITOS */
 
 .grupo-palitos {
     width: 52px;
@@ -188,8 +169,6 @@
     stroke-linejoin: round;
 }
 
-/* SEPARADOR DE LOS 15 PUNTOS */
-
 .separador-horizontal {
     width: 85px;
     height: 2px;
@@ -198,8 +177,6 @@
     margin: 5px 0;
 }
 
-/* CONTROLES */
-
 .controles {
     display: flex;
     justify-content: center;
@@ -207,8 +184,7 @@
     margin-top: 22px;
 }
 
-.boton-sumar,
-.boton-restar {
+.boton-sumar, .boton-restar {
     width: 58px;
     height: 50px;
     border: 1px solid var(--borde);
@@ -246,8 +222,6 @@ button:disabled {
     transform: none;
 }
 
-/* RESULTADO */
-
 .resultado {
     text-align: center;
     margin-top: 30px;
@@ -263,8 +237,6 @@ button:disabled {
 .oculto {
     display: none;
 }
-
-/* REINICIAR */
 
 .boton-reiniciar {
     display: block;
@@ -287,8 +259,6 @@ button:disabled {
     color: #17120b;
 }
 
-/* PIE */
-
 .pie-pagina {
     display: flex;
     align-items: center;
@@ -309,75 +279,20 @@ button:disabled {
     letter-spacing: 4px;
 }
 
-/* RESPONSIVE */
-
 @media (max-width: 650px) {
-
-    .contenedor {
-        padding: 25px 10px;
-    }
-
-    .encabezado {
-        margin-bottom: 30px;
-        padding-top: 35px;
-    }
-
-    .volver {
-        top: 0;
-        left: 5px;
-    }
-
-    .titulo h1 {
-        font-size: 42px;
-    }
-
-    .tablero {
-        gap: 10px;
-    }
-
-    .equipo {
-        padding: 18px 8px;
-    }
-
-    .nombre-equipo {
-        font-size: 16px;
-    }
-
-    .puntaje {
-        font-size: 38px;
-    }
-
-    .marcador-palitos {
-        min-height: 320px;
-        padding: 15px 5px;
-    }
-
-    .grupo-palitos {
-        width: 44px;
-        height: 44px;
-    }
-
-    .controles {
-        gap: 8px;
-    }
-
-    .boton-sumar,
-    .boton-restar {
-        width: 43px;
-        height: 43px;
-    }
-
-    .pie-pagina {
-        gap: 10px;
-    }
-
-    .pie-pagina span {
-        width: 35px;
-    }
-
-    .pie-pagina p {
-        font-size: 9px;
-        letter-spacing: 2px;
-    }
+    .contenedor { padding: 25px 10px; }
+    .encabezado { margin-bottom: 30px; padding-top: 35px; }
+    .volver { top: 0; left: 5px; }
+    .titulo h1 { font-size: 42px; }
+    .tablero { gap: 10px; }
+    .equipo { padding: 18px 8px; }
+    .nombre-equipo { font-size: 16px; }
+    .puntaje { font-size: 38px; }
+    .marcador-palitos { min-height: 320px; padding: 15px 5px; }
+    .grupo-palitos { width: 44px; height: 44px; }
+    .controles { gap: 8px; }
+    .boton-sumar, .boton-restar { width: 43px; height: 43px; }
+    .pie-pagina { gap: 10px; }
+    .pie-pagina span { width: 35px; }
+    .pie-pagina p { font-size: 9px; letter-spacing: 2px; }
 }
-

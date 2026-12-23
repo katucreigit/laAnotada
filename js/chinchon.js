@@ -1,4 +1,3 @@
-
 let jugadores = [
     { id: 1, nombre: "Jugador 1", puntaje: 0, chinchon: false },
     { id: 2, nombre: "Jugador 2", puntaje: 0, chinchon: false }
@@ -12,32 +11,20 @@ const botonAgregar = document.getElementById("agregar-jugador");
 const botonRegistrar = document.getElementById("registrar-mano");
 const botonReiniciar = document.getElementById("reiniciar");
 
-// Obtener el estado de un jugador
 function obtenerEstado(jugador) {
-
-    if (jugador.chinchon || jugador.puntaje <= -100) {
-        return "ganador";
-    }
-
-    if (jugador.puntaje >= 100) {
-        return "perdedor";
-    }
-
+    if (jugador.chinchon || jugador.puntaje <= -100) return "ganador";
+    if (jugador.puntaje >= 100) return "perdedor";
     return "";
 }
 
-// Comprobar si un jugador ya terminó
 function jugadorFinalizado(jugador) {
     return obtenerEstado(jugador) !== "";
 }
 
-// Mostrar las columnas de los jugadores
 function mostrarJugadores() {
-
     listaJugadores.innerHTML = "";
 
     jugadores.forEach(jugador => {
-
         const tarjeta = document.createElement("article");
         tarjeta.classList.add("jugador");
 
@@ -61,18 +48,9 @@ function mostrarJugadores() {
         puntaje.textContent = jugador.puntaje;
 
         const estado = obtenerEstado(jugador);
-
-        if (jugador.puntaje < 0) {
-            puntaje.classList.add("negativo");
-        }
-
-        if (estado === "perdedor") {
-            puntaje.classList.add("perdedor");
-        }
-
-        if (estado === "ganador") {
-            puntaje.classList.add("ganador");
-        }
+        if (jugador.puntaje < 0) puntaje.classList.add("negativo");
+        if (estado === "perdedor") puntaje.classList.add("perdedor");
+        if (estado === "ganador") puntaje.classList.add("ganador");
 
         const separador = document.createElement("div");
         separador.classList.add("separador");
@@ -87,9 +65,7 @@ function mostrarJugadores() {
         puntosMano.classList.add("puntos-mano");
         puntosMano.dataset.jugador = jugador.id;
         puntosMano.placeholder = "Ej: 10 o -10";
-
-        // No seguir modificando el puntaje de quien ya ganó o perdió
-		puntosMano.disabled = jugadorFinalizado(jugador) || partidaFinalizadaPorChinchon;
+        puntosMano.disabled = jugadorFinalizado(jugador) || partidaFinalizadaPorChinchon;
 
         etiquetaMano.appendChild(puntosMano);
 
@@ -98,17 +74,13 @@ function mostrarJugadores() {
         botonChinchon.textContent = "¡Hice Chinchón!";
         botonChinchon.disabled = jugadorFinalizado(jugador) || partidaFinalizadaPorChinchon;
 
-        botonChinchon.addEventListener("click", () => {
-            registrarChinchon(jugador.id);
-        });
+        botonChinchon.addEventListener("click", () => registrarChinchon(jugador.id));
 
         const estadoTexto = document.createElement("span");
         estadoTexto.classList.add("estado-jugador");
 
         if (estado === "ganador") {
-            estadoTexto.textContent = jugador.chinchon
-                ? "¡Ganó por Chinchón!"
-                : "¡Ganó!";
+            estadoTexto.textContent = jugador.chinchon ? "¡Ganó por Chinchón!" : "¡Ganó!";
             estadoTexto.classList.add("ganador");
         }
 
@@ -120,31 +92,16 @@ function mostrarJugadores() {
         const eliminar = document.createElement("button");
         eliminar.classList.add("boton-eliminar");
         eliminar.textContent = "Eliminar jugador";
+        eliminar.disabled = jugadores.length <= 2 || partidaFinalizadaPorChinchon;
 
-       eliminar.disabled = jugadores.length <= 2 || partidaFinalizadaPorChinchon;
+        eliminar.addEventListener("click", () => eliminarJugador(jugador.id));
 
-        eliminar.addEventListener("click", () => {
-            eliminarJugador(jugador.id);
-        });
-
-        tarjeta.append(
-            nombre,
-            etiquetaPuntaje,
-            puntaje,
-            separador,
-            etiquetaMano,
-            botonChinchon,
-            estadoTexto,
-            eliminar
-        );
-
+        tarjeta.append(nombre, etiquetaPuntaje, puntaje, separador, etiquetaMano, botonChinchon, estadoTexto, eliminar);
         listaJugadores.appendChild(tarjeta);
     });
 }
 
-// Agregar jugador
 function agregarJugador() {
-
     const nuevoJugador = {
         id: siguienteId,
         nombre: "Jugador " + siguienteId,
@@ -153,39 +110,25 @@ function agregarJugador() {
     };
 
     siguienteId++;
-
     jugadores.push(nuevoJugador);
-
     mostrarJugadores();
 }
 
-// Eliminar jugador
 function eliminarJugador(id) {
-
     if (jugadores.length <= 2) return;
-
     jugadores = jugadores.filter(jugador => jugador.id !== id);
-
     mostrarJugadores();
     actualizarResultado();
 }
 
-// Registrar puntos de una mano
 function registrarMano() {
+    if (partidaFinalizadaPorChinchon) return;
 
-	if (partidaFinalizadaPorChinchon) return;
-	
     const entradas = document.querySelectorAll(".puntos-mano");
-
     const nuevosPuntajes = [];
 
     for (const entrada of entradas) {
-
-        const jugador = jugadores.find(j =>
-            j.id === Number(entrada.dataset.jugador)
-        );
-
-        // Los jugadores que ya terminaron no necesitan ingresar puntos
+        const jugador = jugadores.find(j => j.id === Number(entrada.dataset.jugador));
         if (jugadorFinalizado(jugador)) continue;
 
         if (entrada.value.trim() === "") {
@@ -195,25 +138,17 @@ function registrarMano() {
         }
 
         const puntos = Number(entrada.value);
-
         if (!Number.isInteger(puntos)) {
             alert("Los puntos deben ser números enteros.");
             entrada.focus();
             return;
         }
 
-        nuevosPuntajes.push({
-            id: jugador.id,
-            puntos: puntos
-        });
+        nuevosPuntajes.push({ id: jugador.id, puntos: puntos });
     }
 
     nuevosPuntajes.forEach(resultado => {
-
-        const jugador = jugadores.find(j =>
-            j.id === resultado.id
-        );
-
+        const jugador = jugadores.find(j => j.id === resultado.id);
         jugador.puntaje += resultado.puntos;
     });
 
@@ -221,13 +156,8 @@ function registrarMano() {
     actualizarResultado();
 }
 
-// Registrar victoria por Chinchón
 function registrarChinchon(id) {
-
-    const jugador = jugadores.find(j =>
-        j.id === id
-    );
-
+    const jugador = jugadores.find(j => j.id === id);
     if (!jugador || jugadorFinalizado(jugador)) return;
 
     jugador.chinchon = true;
@@ -237,91 +167,55 @@ function registrarChinchon(id) {
     actualizarResultado();
 }
 
-// Mostrar los resultados de la partida
 function actualizarResultado() {
-
     const resultado = document.getElementById("resultado");
     const etiqueta = document.getElementById("resultado-etiqueta");
     const mensaje = document.getElementById("mensaje-resultado");
     const detalle = document.getElementById("detalle-resultado");
 
-    const ganadores = jugadores.filter(jugador =>
-        obtenerEstado(jugador) === "ganador"
-    );
-
-    const perdedores = jugadores.filter(jugador =>
-        obtenerEstado(jugador) === "perdedor"
-    );
+    const ganadores = jugadores.filter(jugador => obtenerEstado(jugador) === "ganador");
+    const perdedores = jugadores.filter(jugador => obtenerEstado(jugador) === "perdedor");
 
     if (ganadores.length > 0 || perdedores.length > 0) {
-
         resultado.classList.remove("oculto");
-
         etiqueta.textContent = "RESULTADOS DE LA PARTIDA";
-
         mensaje.textContent = ganadores.length > 0
             ? "¡Tenemos " + ganadores.length + " ganador!"
             : "¡Hay jugadores que perdieron!";
 
         const detalles = [];
-
-        if (ganadores.length > 0) {
-            detalles.push(
-                "Ganadores: " +
-                ganadores.map(j => j.nombre).join(", ")
-            );
-        }
-
-        if (perdedores.length > 0) {
-            detalles.push(
-                "Perdedores: " +
-                perdedores.map(j => j.nombre).join(", ")
-            );
-        }
+        if (ganadores.length > 0) detalles.push("Ganadores: " + ganadores.map(j => j.nombre).join(", "));
+        if (perdedores.length > 0) detalles.push("Perdedores: " + perdedores.map(j => j.nombre).join(", "));
 
         detalle.textContent = detalles.join(" | ");
-
     } else {
-
         resultado.classList.add("oculto");
     }
+
     if (partidaFinalizadaPorChinchon) {
-
-    const ganador = jugadores.find(j => j.chinchon);
-
-    resultado.classList.remove("oculto");
-
-    etiqueta.textContent = "PARTIDA FINALIZADA";
-    mensaje.textContent = "¡" + ganador.nombre + " ganó por Chinchón!";
-    detalle.textContent = "La partida terminó. No se pueden registrar más puntos.";
-
-    return;
-}
+        const ganador = jugadores.find(j => j.chinchon);
+        resultado.classList.remove("oculto");
+        etiqueta.textContent = "PARTIDA FINALIZADA";
+        mensaje.textContent = "¡" + ganador.nombre + " ganó por Chinchón!";
+        detalle.textContent = "La partida terminó. No se pueden registrar más puntos.";
+        return;
+    }
 }
 
-// Reiniciar partida
 function reiniciarPartida() {
-
     if (confirm("¿Querés comenzar una nueva partida?")) {
-
         partidaFinalizadaPorChinchon = false;
-
         jugadores.forEach(jugador => {
             jugador.puntaje = 0;
             jugador.chinchon = false;
         });
-
         mostrarJugadores();
         actualizarResultado();
     }
 }
-// Eventos
+
 botonAgregar.addEventListener("click", agregarJugador);
-
 botonRegistrar.addEventListener("click", registrarMano);
-
 botonReiniciar.addEventListener("click", reiniciarPartida);
 
-// Mostrar jugadores iniciales
 mostrarJugadores();
-

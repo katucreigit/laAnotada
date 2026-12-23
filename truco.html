@@ -1,24 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>La Anotada | Truco</title>
-
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/truco.css">
 </head>
-
 <body>
-
     <main class="contenedor">
-
         <header class="encabezado">
-
-            <a href="index.html" class="volver">
-                ← Volver a los juegos
-            </a>
+            <a href="index.html" class="volver">← Volver a los juegos</a>
 
             <div class="titulo">
                 <span>LA ANOTADA · JUEGOS DE MESA</span>
@@ -30,60 +22,41 @@
                 <span class="corona">♛</span>
                 <span></span>
             </div>
-
         </header>
 
         <section class="tablero">
-
             <article class="equipo" id="equipo-nosotros">
-
                 <div class="equipo-encabezado">
                     <input type="text" class="nombre-equipo" id="nombre-nosotros" value="Nosotros" maxlength="20">
                 </div>
-
                 <div class="puntaje" id="puntaje-nosotros">0</div>
-
                 <div class="marcador-palitos" id="marcador-nosotros"></div>
-
                 <div class="controles">
                     <button class="boton-restar" data-equipo="nosotros">−</button>
                     <button class="boton-sumar" data-equipo="nosotros">+</button>
                 </div>
-
             </article>
 
             <article class="equipo" id="equipo-ellos">
-
                 <div class="equipo-encabezado">
                     <input type="text" class="nombre-equipo" id="nombre-ellos" value="Ellos" maxlength="20">
                 </div>
-
                 <div class="puntaje" id="puntaje-ellos">0</div>
-
                 <div class="marcador-palitos" id="marcador-ellos"></div>
-
                 <div class="controles">
                     <button class="boton-restar" data-equipo="ellos">−</button>
                     <button class="boton-sumar" data-equipo="ellos">+</button>
                 </div>
-
             </article>
-
         </section>
 
         <section id="resultado" class="resultado oculto">
             <h2 id="mensaje-ganador"></h2>
         </section>
 
-        <button id="reiniciar" class="boton-reiniciar">
-            Nueva partida
-        </button>
-
-
+        <button id="reiniciar" class="boton-reiniciar">Nueva partida</button>
     </main>
 
     <script src="js/truco.js"></script>
-
 </body>
 </html>
-

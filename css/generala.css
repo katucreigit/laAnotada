@@ -1,6 +1,3 @@
-
-/* CONTENEDOR */
-
 .contenedor {
     width: 100%;
     max-width: 1400px;
@@ -9,9 +6,6 @@
     color: #f2e4c9;
     font-family: 'Montserrat', sans-serif;
 }
-
-/* ENCABEZADO */
-
 
 .encabezado {
     display: block;
@@ -51,6 +45,7 @@
     color: #151310;
     box-shadow: 0 0 15px rgba(213, 160, 77, 0.2);
 }
+
 .titulo > span {
     color: var(--dorado);
     font-size: 11px;
@@ -91,7 +86,6 @@
     color: var(--dorado);
     font-size: 30px;
 }
-/* PANEL DE JUGADORES */
 
 .panel-jugadores {
     padding: 25px;
@@ -99,8 +93,6 @@
     border: 1px solid #62513d;
     border-radius: 16px;
 }
-
-/* ENCABEZADO DE TABLA */
 
 .encabezado-jugadores {
     display: flex;
@@ -117,8 +109,6 @@
     font-family: 'Cinzel', serif;
     font-size: 22px;
 }
-
-/* BOTÓN AGREGAR */
 
 .boton-agregar {
     padding: 11px 18px;
@@ -138,8 +128,6 @@
     color: #17120b;
 }
 
-/* TABLA */
-
 .contenedor-tabla {
     width: 100%;
     overflow-x: auto;
@@ -155,13 +143,10 @@
     text-align: center;
 }
 
-#tabla-generala th,
-#tabla-generala td {
+#tabla-generala th, #tabla-generala td {
     padding: 14px 12px;
     border-bottom: 1px solid #40372c;
 }
-
-/* ENCABEZADOS */
 
 #tabla-generala thead th {
     background: #30271c;
@@ -170,8 +155,6 @@
     font-size: 14px;
     font-weight: 700;
 }
-
-/* COLUMNA DE CATEGORÍAS */
 
 .columna-categoria {
     min-width: 155px;
@@ -187,8 +170,6 @@
     font-size: 11px;
     font-weight: normal;
 }
-
-/* NOMBRES DE JUGADORES */
 
 .nombre-jugador {
     width: 100%;
@@ -209,8 +190,6 @@
     border-color: #d5a04d;
 }
 
-/* BOTÓN ELIMINAR */
-
 .boton-eliminar {
     margin-top: 7px;
     border: none;
@@ -225,8 +204,6 @@
 .boton-eliminar:hover {
     color: #cf7770;
 }
-
-/* CELDAS EDITABLES */
 
 .puntos-celda {
     width: 75px;
@@ -256,8 +233,6 @@
     color: #f2e4c9;
 }
 
-/* FILAS DE LA TABLA */
-
 #tabla-generala tbody tr {
     transition: background 0.15s;
 }
@@ -266,19 +241,15 @@
     background: #252019;
 }
 
-#tabla-generala tbody tr:last-child td,
-#tabla-generala tbody tr:last-child th {
+#tabla-generala tbody tr:last-child td, #tabla-generala tbody tr:last-child th {
     border-bottom: none;
 }
-
-/* FILA TOTAL */
 
 .fila-total {
     background: #30271c;
 }
 
-.fila-total th,
-.fila-total td {
+.fila-total th, .fila-total td {
     border-bottom: none;
     color: #e9bd78;
     font-size: 15px;
@@ -289,8 +260,6 @@
     font-family: 'Cinzel', serif;
     font-size: 19px;
 }
-
-/* RESULTADO */
 
 .resultado {
     display: flex;
@@ -332,8 +301,6 @@
     display: none;
 }
 
-/* NUEVA PARTIDA */
-
 .boton-reiniciar {
     display: block;
     margin: 30px auto;
@@ -355,56 +322,16 @@
     color: #17120b;
 }
 
-/* RESPONSIVE */
-
 @media (max-width: 600px) {
-
-    .contenedor {
-        padding: 25px 12px;
-    }
-
-    .encabezado {
-        padding-top: 38px;
-        margin-bottom: 30px;
-    }
-
-    .volver {
-        top: 0;
-        left: 5px;
-    }
-
-    .titulo {
-        font-size: 36px;
-    }
-
-    .panel-jugadores {
-        padding: 16px 10px;
-    }
-
-    .encabezado-jugadores {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    #tabla-generala th,
-    #tabla-generala td {
-        padding: 11px 8px;
-    }
-
-    .columna-categoria {
-        min-width: 125px;
-    }
-
-    .puntos-celda {
-        width: 65px;
-    }
-
-    .resultado-contenido {
-        padding: 20px 14px;
-    }
-
-    .resultado-contenido h2 {
-        font-size: 22px;
-    }
+    .contenedor { padding: 25px 12px; }
+    .encabezado { padding-top: 38px; margin-bottom: 30px; }
+    .volver { top: 0; left: 5px; }
+    .titulo { font-size: 36px; }
+    .panel-jugadores { padding: 16px 10px; }
+    .encabezado-jugadores { align-items: flex-start; flex-direction: column; }
+    #tabla-generala th, #tabla-generala td { padding: 11px 8px; }
+    .columna-categoria { min-width: 125px; }
+    .puntos-celda { width: 65px; }
+    .resultado-contenido { padding: 20px 14px; }
+    .resultado-contenido h2 { font-size: 22px; }
 }
-
