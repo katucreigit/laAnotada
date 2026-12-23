@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Anotador de Generala</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/generala.css">
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <header class="encabezado">
+
+            <a href="index.html" class="volver">
+                ← Volver a los juegos
+            </a>
+
+            <div class="titulo">
+                <span>LA ANOTADA · JUEGOS DE MESA</span>
+                <h1>GENERALA</h1>
+            </div>
+
+            <div class="adorno-titulo">
+                <span></span>
+                <span class="corona">♛</span>
+                <span></span>
+            </div>
+
+        </header>
+
+        <section class="panel-jugadores">
+
+            <div class="encabezado-jugadores">
+                <h2>Tabla de puntuaciones</h2>
+
+                <button id="agregar-jugador" class="boton-agregar">
+                    + Agregar jugador
+                </button>
+            </div>
+
+            <div class="contenedor-tabla">
+
+                <table id="tabla-generala">
+
+                    <thead id="encabezado-tabla">
+                        <!-- Los jugadores se generan desde JavaScript -->
+                    </thead>
+
+                    <tbody id="cuerpo-tabla">
+                        <!-- Las categorías se generan desde JavaScript -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section id="resultado" class="resultado oculto">
+            <div class="resultado-contenido">
+                <span class="resultado-etiqueta">PARTIDA FINALIZADA</span>
+                <h2 id="mensaje-resultado"></h2>
+                <p id="detalle-resultado"></p>
+            </div>
+        </section>
+
+        <button id="reiniciar" class="boton-reiniciar">
+            Nueva partida
+        </button>
+
+    </main>
+
+    <script src="js/generala.js"></script>
+
+</body>
+
+</html>
+

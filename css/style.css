@@ -1,0 +1,484 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --fondo: #151310;
+    --fondo-tarjeta: #211e1a;
+    --dorado: #d5a04d;
+    --dorado-claro: #f0d8ad;
+    --texto: #f2e4c9;
+    --texto-secundario: #c8b99f;
+    --borde: #62513d;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    height: 86px;
+    padding: 0 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--dorado);
+    position: relative;
+    z-index: 2;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: var(--texto);
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.corona {
+    color: var(--dorado);
+    font-size: 43px;
+}
+
+.frase-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    color: var(--texto-secundario);
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.frase-encabezado span {
+    width: 38px;
+    height: 2px;
+    background: var(--dorado);
+}
+
+/* PORTADA */
+
+.portada {
+    min-height: calc(100vh - 86px);
+    padding: 35px 6% 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, #211d17 0%, #171410 55%, #13110e 100%);
+}
+
+/* DECORACIÓN DE ESQUINAS */
+
+.portada::before,
+.portada::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 2px solid rgba(213, 160, 77, 0.65);
+    pointer-events: none;
+}
+
+.portada::before {
+    top: -145px;
+    left: -100px;
+    border-radius: 0 0 100% 0;
+    transform: rotate(-10deg);
+}
+
+.portada::after {
+    bottom: -150px;
+    right: -100px;
+    border-radius: 100% 0 0 0;
+    transform: rotate(-10deg);
+}
+
+/* TÍTULO CENTRAL */
+
+.titulo-principal {
+    text-align: center;
+    margin-bottom: 48px;
+    position: relative;
+    z-index: 1;
+}
+
+.adorno-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 5px;
+}
+
+.adorno-titulo span:first-child,
+.adorno-titulo span:last-child {
+    width: 175px;
+    height: 2px;
+    background: var(--dorado);
+}
+
+.corona-grande {
+    color: var(--dorado);
+    font-size: 65px;
+    line-height: 1;
+}
+
+.titulo-principal h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(55px, 7vw, 100px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--texto);
+    line-height: 1.2;
+}
+
+.titulo-principal p {
+    margin-top: 12px;
+    color: var(--texto-secundario);
+    font-size: 19px;
+    letter-spacing: 9px;
+}
+
+/* TARJETAS */
+
+.juegos {
+    width: 100%;
+    max-width: 1330px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    position: relative;
+    z-index: 1;
+}
+
+.tarjeta-juego {
+    min-height: 430px;
+    padding: 25px 20px 28px;
+    border: 2px solid var(--borde);
+    border-radius: 22px;
+    background: linear-gradient(145deg, #28231e, #1d1a16);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.tarjeta-juego:hover {
+    transform: translateY(-7px);
+    border-color: var(--dorado);
+}
+
+/* ILUSTRACIONES */
+
+.ilustracion {
+    width: 100%;
+    height: 155px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 10px;
+}
+
+/* CARTAS */
+
+.carta {
+    position: absolute;
+    width: 95px;
+    height: 135px;
+    background: #ead8b4;
+    border: 3px solid #352a1d;
+    border-radius: 10px;
+    box-shadow: 0 5px 12px #0008;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b27c24;
+    font-size: 45px;
+}
+
+.carta-izquierda {
+    transform: rotate(-22deg) translateX(-48px);
+}
+
+.carta-centro {
+    z-index: 2;
+    transform: rotate(3deg) translateY(-4px);
+}
+
+.carta-derecha {
+    transform: rotate(22deg) translateX(48px);
+}
+
+.cartas-chinchon .carta-izquierda {
+    transform: rotate(-17deg) translateX(-43px);
+}
+
+.cartas-chinchon .carta-centro {
+    transform: rotate(1deg) translateY(-2px);
+}
+
+.cartas-chinchon .carta-derecha {
+    transform: rotate(17deg) translateX(43px);
+}
+
+/* DADOS */
+
+.dado {
+    width: 105px;
+    height: 105px;
+    background: #ead8b4;
+    border: 3px solid #bca57e;
+    border-radius: 19px;
+    position: absolute;
+    box-shadow: 0 7px 15px #0008;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    padding: 13px;
+    transform: rotate(-12deg);
+}
+
+.dado-uno {
+    left: 23%;
+    top: 12px;
+}
+
+.dado-dos {
+    right: 20%;
+    top: 32px;
+    transform: rotate(12deg);
+}
+
+.punto-dado {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #241d15;
+    align-self: center;
+    justify-self: center;
+}
+
+.p1 { grid-area: 1 / 1; }
+.p2 { grid-area: 1 / 3; }
+.p3 { grid-area: 2 / 2; }
+.p4 { grid-area: 3 / 1; }
+.p5 { grid-area: 3 / 3; }
+.p6 { grid-area: 2 / 1; }
+
+/* TEXTOS DE LAS TARJETAS */
+
+.tarjeta-juego h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 37px;
+    font-weight: 800;
+    color: var(--texto);
+    margin-top: 5px;
+}
+
+.linea-dorada {
+    width: 130px;
+    height: 1px;
+    background: var(--dorado);
+    margin: 8px 0 12px;
+}
+
+.tarjeta-juego p {
+    color: var(--texto-secundario);
+    font-size: 17px;
+    margin-bottom: 28px;
+}
+
+/* BOTONES */
+
+.boton-juego {
+    width: 90%;
+    max-width: 300px;
+    min-height: 61px;
+    margin-top: auto;
+    padding: 14px 18px;
+    border-radius: 40px;
+    background: linear-gradient(120deg, #d99e43, #edbd69);
+    color: #17120b;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 800;
+    transition: transform 0.2s, filter 0.2s;
+}
+
+.boton-juego:hover {
+    transform: scale(1.04);
+    filter: brightness(1.1);
+}
+
+.boton-juego span {
+    font-size: 20px;
+}
+
+/* PIE DE PORTADA */
+
+.pie-portada {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    margin: 48px auto 0;
+    position: relative;
+    z-index: 1;
+}
+
+.pie-portada > span:not(.copas) {
+    width: 150px;
+    height: 2px;
+    background: var(--dorado);
+}
+
+.pie-portada p {
+    color: var(--texto-secundario);
+    font-size: 16px;
+    letter-spacing: 6px;
+}
+
+.copas {
+    color: var(--dorado);
+    font-size: 42px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+    .juegos {
+        gap: 15px;
+    }
+
+    .tarjeta-juego {
+        padding: 20px 12px;
+        min-height: 400px;
+    }
+
+    .tarjeta-juego h2 {
+        font-size: 28px;
+    }
+
+    .tarjeta-juego p {
+        font-size: 14px;
+    }
+
+    .boton-juego {
+        font-size: 12px;
+        padding: 12px;
+    }
+
+    .dado-uno {
+        left: 12%;
+    }
+
+    .dado-dos {
+        right: 12%;
+    }
+}
+
+@media (max-width: 650px) {
+    .encabezado {
+        height: 70px;
+        padding: 0 5%;
+    }
+
+    .marca {
+        font-size: 20px;
+        gap: 10px;
+    }
+
+    .corona {
+        font-size: 32px;
+    }
+
+    .frase-encabezado {
+        display: none;
+    }
+
+    .portada {
+        padding: 45px 6%;
+    }
+
+    .titulo-principal {
+        margin-bottom: 35px;
+    }
+
+    .adorno-titulo {
+        gap: 15px;
+    }
+
+    .adorno-titulo span:first-child,
+    .adorno-titulo span:last-child {
+        width: 75px;
+    }
+
+    .corona-grande {
+        font-size: 45px;
+    }
+
+    .titulo-principal h1 {
+        font-size: 48px;
+    }
+
+    .titulo-principal p {
+        font-size: 11px;
+        letter-spacing: 5px;
+    }
+
+    .juegos {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+    }
+
+    .tarjeta-juego {
+        min-height: 390px;
+    }
+
+    .tarjeta-juego h2 {
+        font-size: 34px;
+    }
+
+    .tarjeta-juego p {
+        font-size: 15px;
+    }
+
+    .pie-portada {
+        gap: 12px;
+        margin-top: 35px;
+    }
+
+    .pie-portada > span:not(.copas) {
+        width: 35px;
+    }
+
+    .pie-portada p {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .copas {
+        font-size: 30px;
+    }
+}
+

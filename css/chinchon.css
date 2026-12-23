@@ -1,0 +1,474 @@
+
+/* CONTENEDOR */
+
+.contenedor {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 35px 25px;
+    color: #f2e4c9;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    margin-bottom: 45px;
+    text-align: center;
+    border: none;
+    background: transparent;
+    position: relative;
+}
+
+.volver {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 26px;
+    background: #211e1a;
+    border: 1px solid #d5a04d;
+    border-radius: 8px;
+    color: #f2e4c9;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: absolute;
+    left: 0;
+    top: 10px;
+}
+
+.volver:hover {
+    background: #d5a04d;
+    color: #151310;
+    box-shadow: 0 0 15px rgba(213, 160, 77, 0.2);
+}
+.titulo > span {
+    color: var(--dorado);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.titulo h1 {
+    font-family: 'Cinzel', serif;
+    color: var(--texto);
+    font-size: 55px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-top: 8px;
+}
+
+.titulo p {
+    color: var(--texto-secundario);
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.adorno-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 15px;
+}
+
+.adorno-titulo span:not(.corona) {
+    width: 75px;
+    height: 1px;
+    background: var(--dorado);
+}
+
+.corona {
+    color: var(--dorado);
+    font-size: 30px;
+}
+
+
+/* PANEL DE JUGADORES */
+
+.panel-jugadores {
+    background: #211e1a;
+    border: 1px solid #62513d;
+    border-radius: 16px;
+    padding: 25px;
+}
+
+/* ENCABEZADO DE JUGADORES */
+
+.encabezado-jugadores {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #514331;
+}
+
+.encabezado-jugadores h2 {
+    color: #f2e4c9;
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+}
+
+/* BOTÓN AGREGAR */
+
+.boton-agregar {
+    padding: 11px 18px;
+    border: 1px solid #d5a04d;
+    border-radius: 25px;
+    background: transparent;
+    color: #e9bd78;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.boton-agregar:hover {
+    background: #d5a04d;
+    color: #17120b;
+}
+
+/* COLUMNAS DE JUGADORES */
+
+.lista-jugadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+}
+
+/* TARJETAS DE JUGADORES */
+
+.jugador {
+    min-width: 0;
+    background: linear-gradient(145deg, #2a251f, #1d1a16);
+    border: 1px solid #514331;
+    border-radius: 13px;
+    padding: 22px 18px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    transition: border-color 0.2s;
+}
+
+.jugador:hover {
+    border-color: #a77b3d;
+}
+
+/* NOMBRE DEL JUGADOR */
+
+.nombre-jugador {
+    width: 100%;
+    padding: 9px 5px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #62513d;
+    color: #f2e4c9;
+    font-family: 'Cinzel', serif;
+    font-size: 19px;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.nombre-jugador:focus {
+    border-color: #d5a04d;
+}
+
+/* PUNTAJE ACUMULADO */
+
+.etiqueta-puntaje {
+    display: block;
+    margin-top: 22px;
+    color: #c8b99f;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.puntaje-acumulado {
+    display: block;
+    margin: 7px 0 20px;
+    color: #e9bd78;
+    font-family: 'Cinzel', serif;
+    font-size: 45px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+/* COLORES SEGÚN EL RESULTADO */
+
+.puntaje-acumulado.negativo {
+    color: #c9a66f;
+}
+
+.puntaje-acumulado.perdedor {
+    color: #cf7770;
+}
+
+.puntaje-acumulado.ganador {
+    color: #e9bd78;
+}
+
+/* INGRESO DE PUNTOS */
+
+.separador {
+    height: 1px;
+    background: #514331;
+    margin-bottom: 18px;
+}
+
+.etiqueta-nueva-mano {
+    display: block;
+    margin-bottom: 10px;
+    color: #c8b99f;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.puntos-mano {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #62513d;
+    border-radius: 8px;
+    background: #171511;
+    color: #f2e4c9;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.puntos-mano:focus {
+    border-color: #d5a04d;
+}
+
+/* ACCIONES */
+
+.acciones-partida {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.boton-registrar {
+    padding: 14px 32px;
+    border: 1px solid #d5a04d;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #d99e43, #edbd69);
+    color: #17120b;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.2s, filter 0.2s;
+}
+
+.boton-registrar:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.boton-registrar:disabled,
+.boton-agregar:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ELIMINAR JUGADOR */
+
+.boton-eliminar {
+    margin-top: 15px;
+    border: none;
+    background: transparent;
+    color: #a99b85;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.boton-eliminar:hover {
+    color: #cf7770;
+}
+
+/* OPCIÓN DE CHINCHÓN */
+
+.boton-chinchon {
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px;
+    border: 1px solid #d5a04d;
+    border-radius: 8px;
+    background: #30271c;
+    color: #e9bd78;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.boton-chinchon:hover {
+    background: #493722;
+}
+
+/* ESTADO DEL JUGADOR */
+
+.estado-jugador {
+    display: block;
+    margin-top: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.estado-jugador.ganador {
+    color: #e9bd78;
+}
+
+.estado-jugador.perdedor {
+    color: #cf7770;
+}
+
+/* RESULTADO */
+
+.resultado {
+    display: flex;
+    justify-content: center;
+    margin: 30px auto 0;
+    text-align: center;
+}
+
+.resultado-contenido {
+    width: 100%;
+    max-width: 500px;
+    padding: 28px;
+    background: linear-gradient(145deg, #30271c, #211e1a);
+    border: 1px solid #d5a04d;
+    border-radius: 15px;
+}
+
+.resultado-etiqueta {
+    color: #e9bd78;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.resultado-contenido h2 {
+    color: #f2e4c9;
+    font-family: 'Cinzel', serif;
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.resultado-contenido p {
+    color: #c8b99f;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.resultado.oculto {
+    display: none;
+}
+
+/* NUEVA PARTIDA */
+
+.boton-reiniciar {
+    display: block;
+    margin: 30px auto;
+    padding: 13px 27px;
+    border: 1px solid #62513d;
+    border-radius: 30px;
+    background: transparent;
+    color: #f2e4c9;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.boton-reiniciar:hover {
+    background: #d5a04d;
+    border-color: #d5a04d;
+    color: #17120b;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .contenedor {
+        padding: 25px 12px;
+    }
+
+    .encabezado {
+        padding-top: 38px;
+        margin-bottom: 30px;
+    }
+
+    .volver {
+        top: 0;
+        left: 5px;
+    }
+
+    .titulo {
+        font-size: 36px;
+    }
+
+    .panel-jugadores {
+        padding: 16px 12px;
+    }
+
+    .encabezado-jugadores {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .lista-jugadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .jugador {
+        padding: 15px 10px;
+    }
+
+    .nombre-jugador {
+        font-size: 15px;
+    }
+
+    .puntaje-acumulado {
+        font-size: 34px;
+    }
+
+    .resultado-contenido {
+        padding: 20px 14px;
+    }
+
+    .resultado-contenido h2 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .lista-jugadores {
+        grid-template-columns: 1fr;
+    }
+}
+
